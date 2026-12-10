@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Simple open-book mark in gold on transparent. -->
+    <path
+        android:fillColor="#C9A227"
+        android:pathData="M54,30 L82,20 L82,82 L54,92 L26,82 L26,20 Z" />
+    <path
+        android:fillColor="#F7F1E3"
+        android:pathData="M54,34 L54,88 M30,26 L50,33 M58,33 L78,26 M30,44 L50,51 M58,51 L78,44 M30,62 L50,69 M58,69 L78,62" />
+</vector>

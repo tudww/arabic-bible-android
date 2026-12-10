@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand colours: deep parchment / ink, with a warm gold accent. -->
+    <color name="gold">#C9A227</color>
+    <color name="ink">#1E1B16</color>
+    <color name="parchment">#F7F1E3</color>
+</resources>

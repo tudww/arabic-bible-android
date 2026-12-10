@@ -1,0 +1,40 @@
+MIT License
+
+Copyright (c) 2026 Arabic Bible App contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+## Bible text licence (separate from the code above)
+
+The Bible text bundled in this app is the **Smith–Van Dyke Arabic Bible
+(1865)**. It is in the **public domain**, licensed **CC0** by its source:
+
+- Source: https://github.com/BibleAquifer/ArabicVanDyckBible
+- Licence statement (from that repository's README, verified 2026-12-10):
+  "Van Dyck Bible © None [Public Domain] — This resource is licensed
+  under the Public Domain CC0 license."
+  https://creativecommons.org/public-domain/cc0/
+- The translation itself was published in 1865 (Eli Smith / Cornelius
+  Van Dyck), so it is public domain by age as well as by the source's
+  CC0 declaration. See `TEXT_SOURCE.md` for full verification notes.
+
+The MIT licence above covers the **app code only**, not the Bible text,
+which remains public domain / CC0.

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">الكتاب المقدس</string>
+    <string name="app_subtitle">ترجمة سميث وفاندايك ١٨٦٥ — يعمل دون إنترنت</string>
+    <string name="nav_books">الكتب</string>
+    <string name="nav_search">بحث</string>
+    <string name="nav_daily">آية اليوم</string>
+    <string name="nav_saved">المحفوظات</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="old_testament">العهد القديم</string>
+    <string name="new_testament">العهد الجديد</string>
+    <string name="chapters">الإصحاحات</string>
+    <string name="chapter">الإصحاح</string>
+    <string name="verse">الآية</string>
+    <string name="search_hint">ابحث في نص الكتاب المقدس…</string>
+    <string name="search_no_results">لا توجد نتائج مطابقة</string>
+    <string name="bookmark">إشارة مرجعية</string>
+    <string name="bookmarks">الإشارات المرجعية</string>
+    <string name="highlights">التظليل</string>
+    <string name="notes">الملاحظات</string>
+    <string name="daily_verse">آية اليوم</string>
+    <string name="reading_plan">خطة القراءة</string>
+    <string name="settings">الإعدادات</string>
+    <string name="font_size">حجم الخط</string>
+    <string name="dark_mode">الوضع الداكن</string>
+    <string name="dark_mode_system">حسب النظام</string>
+    <string name="dark_mode_on">داكن</string>
+    <string name="dark_mode_off">فاتح</string>
+    <string name="copy_verse">نسخ الآية</string>
+    <string name="share_verse">مشاركة الآية</string>
+    <string name="verse_copied">تم نسخ الآية</string>
+    <string name="add_note">أضف ملاحظة…</string>
+    <string name="continue_reading">متابعة القراءة</string>
+    <string name="progress">التقدم</string>
+    <string name="plan_365">خطة سنة كاملة — العهدان</string>
+    <string name="plan_90_nt">٩٠ يومًا — العهد الجديد</string>
+    <string name="plan_30_psalms">٣٠ يومًا — المزامير والأمثال</string>
+    <string name="mark_done">تمت القراءة</string>
+    <string name="about_text_source">مصدر النص والترخيص</string>
+    <string name="import_bible">استيراد نص كامل (JSON)</string>
+    <string name="export_data">تصدير الإشارات والملاحظات</string>
+    <string name="text_source_short">ترجمة سميث وفاندايك ١٨٦٥ — ملكية عامة (CC0)</string>
+</resources>
