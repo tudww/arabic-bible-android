@@ -11,3 +11,6 @@ local.properties
 app/build/
 *.apk
 *.aab
+# Single-file Bible text: kept locally as the source of truth for
+# the per-book split (tools/split_bible_json.py), not pushed to GitHub.
+app/src/main/assets/bible.json

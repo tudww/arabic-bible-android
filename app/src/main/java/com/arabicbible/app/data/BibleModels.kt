@@ -3,7 +3,12 @@ package com.arabicbible.app.data
 import com.google.gson.annotations.SerializedName
 
 /**
- * Data model for the bundled Bible JSON (see assets/bible.json).
+ * Data model for the bundled Bible JSON.
+ * The text is bundled as one file per book
+ * (see assets/books/01-genesis.json … 66-revelation.json);
+ * each file is one [Book] object. The single
+ * assets/bible.json is the local source of truth for the split
+ * (see tools/split_bible_json.py) and is not pushed to GitHub.
  * One flat list of verses per chapter, in canonical order.
  *
  * JSON schema:

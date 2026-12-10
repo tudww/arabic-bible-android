@@ -16,8 +16,8 @@ import kotlinx.coroutines.flow.Flow
 /**
  * Room database — everything the user creates on the device:
  * bookmarks, highlights, notes and reading progress.
- * The Bible text itself is NOT in Room; it lives in assets/bible.json
- * and is loaded by [BibleRepository]. That keeps the database small
+ * The Bible text itself is NOT in Room; it lives in assets/books/
+ * (one JSON file per book) and is loaded by [BibleRepository]. That keeps the database small
  * and the text replaceable (see [BibleRepository.importBibleFile]).
  */
 

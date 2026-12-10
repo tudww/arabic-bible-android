@@ -6,7 +6,14 @@
   (ترجمة سميث وفاندايك ١٨٦٥)
 - **Contents:** 66 books, 1,189 chapters, **31,104 verses**
   (Old Testament 39 books, New Testament 27 books)
-- **Bundled file:** `app/src/main/assets/bible.json` (7.2 MB)
+- **Bundled file:** `app/src/main/assets/bible.json` (7.2 MB) —
+  kept locally as the source of truth. The app bundles the same
+  text split into one file per book under
+  `app/src/main/assets/books/` (`01-genesis.json` …
+  `66-revelation.json`, largest ≈ 390 KB), because the single
+  7.2 MB file is too large for the GitHub Contents API (HTTP 413).
+  Reproduce the split with `tools/split_bible_json.py` — it
+  verifies the split is lossless (66 / 1,189 / 31,104).
 - **Format in the app:** one JSON object — `books[]`, each with
   `id`, `code`, `nameAr`, `nameEn`, `testament`, and `chapters`
   (a list of chapters, each a list of verse strings, in order).
@@ -97,6 +104,9 @@
 # 2. Convert:
 python3 tools/convert_usx_to_json.py /path/to/usx app/src/main/assets/bible.json
 # 3. Expected output: TOTAL books=66 chapters=1189 verses=31104
+# 4. Split into per-book files for the app / GitHub:
+python3 tools/split_bible_json.py app/src/main/assets/bible.json app/src/main/assets/books
+# 5. Expected output: TOTAL books=66 chapters=1189 verses=31104, OK — split is lossless
 ```
 
 ## Licence summary

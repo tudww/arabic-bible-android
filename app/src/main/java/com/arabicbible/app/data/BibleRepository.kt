@@ -10,13 +10,22 @@ import kotlinx.coroutines.withContext
 /**
  * Loads the Bible text. Offline-first:
  *
- * 1. On first launch, `assets/bible.json` (the full Van Dyke text,
- *    66 books / 1,189 chapters / 31,104 verses) is parsed once and
- *    cached in memory for the lifetime of the process.
+ * 1. On first launch, `assets/books/` (one JSON file per book,
+ *    `01-genesis.json` … `66-revelation.json`, together the full
+ *    Van Dyke text, 66 books / 1,189 chapters / 31,104 verses)
+ *    is parsed once and cached in memory for the lifetime of the
+ *    process. The text is split per book because a single 7.2 MB
+ *    `assets/bible.json` is too large for the GitHub Contents API
+ *    (HTTP 413); see tools/split_bible_json.py. Each per-book file
+ *    is one [Book] object, in the same schema as the "books"
+ *    entries of bible.json.
  * 2. If the user imports another `bible.json` file with the same
  *    schema (see [BibleImporter]), that file — stored in internal
  *    storage as `imported_bible.json` — takes precedence, so the
  *    text can be replaced / updated without rebuilding the app.
+ * 3. Legacy fallback: if `assets/books/` is absent, a single
+ *    `assets/bible.json` is loaded instead (kept locally as the
+ *    source of truth for the split, not pushed to GitHub).
  *
  * No network is used anywhere in this class.
  */
@@ -27,8 +36,16 @@ class BibleRepository(private val context: Context) {
     private var cachedVerses: List<VerseRef>? = null
 
     companion object {
-        const val ASSET_FILE = "bible.json"
+        const val ASSET_DIR = "books"
+        const val ASSET_FILE = "bible.json" // legacy single-file fallback
         const val IMPORTED_FILE = "imported_bible.json"
+        // Header metadata from bible.json (the per-book files carry
+        // only the Book object, so these are embedded here).
+        private const val BUNDLED_TRANSLATION = "Smith-Van Dyck (Van Dyke) 1865"
+        private const val BUNDLED_SOURCE =
+            "https://github.com/BibleAquifer/ArabicVanDyckBible"
+        private const val BUNDLED_LICENSE =
+            "Public Domain CC0 (https://creativecommons.org/public-domain/cc0/)"
     }
 
     /** Load (or return the cached) Bible data. Suspends on IO. */
@@ -38,12 +55,41 @@ class BibleRepository(private val context: Context) {
         val data: BibleData = if (imported.exists()) {
             FileReader(imported).use { gson.fromJson(it, BibleData::class.java) }
         } else {
-            context.assets.open(ASSET_FILE).bufferedReader(Charsets.UTF_8).use {
-                gson.fromJson(it, BibleData::class.java)
-            }
+            loadBundled()
         }
         cached = data
         data
+    }
+
+    /** Load the bundled text: per-book files, or legacy bible.json. */
+    private fun loadBundled(): BibleData {
+        val names = try {
+            context.assets.list(ASSET_DIR)
+        } catch (e: Exception) {
+            null
+        }?.filter { it.endsWith(".json") }?.sorted()
+        if (!names.isNullOrEmpty()) {
+            val books = names.map { name ->
+                context.assets.open("$ASSET_DIR/$name")
+                    .bufferedReader(Charsets.UTF_8).use {
+                        gson.fromJson(it, Book::class.java)
+                    }
+            }.sortedBy { it.id }
+            require(books.size == 66) {
+                "Expected 66 book files in assets/$ASSET_DIR, found ${books.size}"
+            }
+            return BibleData(
+                translation = BUNDLED_TRANSLATION,
+                language = "ar",
+                source = BUNDLED_SOURCE,
+                license = BUNDLED_LICENSE,
+                books = books
+            )
+        }
+        // Legacy single-file fallback (bible.json kept locally only).
+        return context.assets.open(ASSET_FILE).bufferedReader(Charsets.UTF_8).use {
+            gson.fromJson(it, BibleData::class.java)
+        }
     }
 
     /** All verses, flattened in canonical order. Cached after first build. */

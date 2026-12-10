@@ -84,6 +84,14 @@ Android SDK (API 34, build-tools 34).
   and spot-checks: see [`TEXT_SOURCE.md`](TEXT_SOURCE.md).
 - The converter that produced `app/src/main/assets/bible.json`
   from the upstream USX files: [`tools/convert_usx_to_json.py`](tools/convert_usx_to_json.py).
+  The app itself does not bundle that single 7.2 MB file — it is
+  split into one file per book under `app/src/main/assets/books/`
+  (`01-genesis.json` … `66-revelation.json`, largest ≈ 390 KB),
+  because the single file is too large for the GitHub Contents API.
+  Reproduce the split with
+  [`tools/split_bible_json.py`](tools/split_bible_json.py);
+  `bible.json` is kept locally as the source of truth and is not
+  pushed to GitHub (see `.gitignore`).
 
 **App code is MIT** (see [`LICENSE`](LICENSE)); the **Bible text
 is public domain / CC0** (separate licence, see `LICENSE`).
@@ -96,12 +104,14 @@ arabic-bible-android/
 ├── settings.gradle.kts / build.gradle.kts / gradle.properties
 ├── .github/workflows/build-apk.yml   # debug APK on every push
 ├── tools/convert_usx_to_json.py     # USX → bible.json converter
+├── tools/split_bible_json.py       # bible.json → assets/books/*.json
 └── app/
     ├── build.gradle.kts
     ├── proguard-rules.pro
     └── src/main/
         ├── AndroidManifest.xml       # no INTERNET permission, RTL, FileProvider
-        ├── assets/bible.json         # FULL Van Dyke text, 7.2 MB
+        ├── assets/books/           # Van Dyke text, one file per book
+        │   ├── 01-genesis.json … 66-revelation.json (66 files, ≈7.3 MB total)
         ├── res/values/strings.xml    # Arabic UI strings (default)
         ├── res/values-en/strings.xml # English fallback strings
         ├── res/xml/file_paths.xml    # FileProvider paths (export)
@@ -110,7 +120,7 @@ arabic-bible-android/
             ├── BibleApp.kt           # Application singletons
             ├── data/
             │   ├── BibleModels.kt    # Book / VerseRef / search normalisation
-            │   ├── BibleRepository.kt# loads assets/bible.json, search, daily verse, import
+            │   ├── BibleRepository.kt# loads assets/books/*.json, search, daily verse, import
             │   ├── BibleDatabase.kt  # Room: bookmarks, highlights, notes, progress
             │   ├── ReadingPlan.kt    # 365 / 90 / 30-day plans
             │   ├── SettingsStore.kt  # DataStore preferences
@@ -131,7 +141,7 @@ arabic-bible-android/
 - Jetpack Compose (BOM 2024.09.00), Material 3, Navigation Compose
 - Room 2.6.1 (bookmarks / highlights / notes / progress)
 - DataStore Preferences (theme, font size, last read, plan)
-- Gson (bundled `bible.json` parsing)
+- Gson (bundled per-book JSON parsing)
 - minSdk 26 (Android 8.0), targetSdk 34
 
 ## Publishing (for the repo owner)
