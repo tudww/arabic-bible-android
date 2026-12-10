@@ -36,13 +36,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.ClipEntry
-import androidx.compose.ui.platform.Clipboard
-import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -53,7 +50,6 @@ import androidx.compose.ui.unit.sp
 import com.arabicbible.app.data.ShareUtils
 import com.arabicbible.app.data.VerseRef
 import com.arabicbible.app.ui.BibleViewModel
-import kotlinx.coroutines.launch
 
 /**
  * Chapter reader. Tap a verse to select it, then copy / share /
@@ -71,8 +67,7 @@ fun ReaderScreen(
     onOpenPlan: () -> Unit
 ) {
     val context = LocalContext.current
-    val clipboard = LocalClipboard.current
-    val scope = rememberCoroutineScope()
+    val clipboardManager = LocalClipboardManager.current
     val bible by vm.bibleData.collectAsState()
     val fontScale by vm.settings.fontScale.collectAsState(initial = 1.0f)
     val showNumbers by vm.settings.showVerseNumbers.collectAsState(initial = true)
@@ -150,10 +145,8 @@ fun ReaderScreen(
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 IconButton(onClick = {
-                    scope.launch {
-                        clipboard.setClipEntry(ClipEntry(buildAnnotatedString { append(ref.shareText()) }))
-                        Toast.makeText(context, "تم نسخ الآية", Toast.LENGTH_SHORT).show()
-                    }
+                    clipboardManager.setText(buildAnnotatedString { append(ref.shareText()) })
+                    Toast.makeText(context, "تم نسخ الآية", Toast.LENGTH_SHORT).show()
                 }) { Icon(Icons.Filled.ContentCopy, contentDescription = "نسخ") }
                 IconButton(onClick = { ShareUtils.shareVerse(context, ref) }) {
                     Icon(Icons.Filled.Share, contentDescription = "مشاركة")

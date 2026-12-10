@@ -22,10 +22,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.ClipEntry
-import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -36,7 +34,6 @@ import com.arabicbible.app.ui.BibleViewModel
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlinx.coroutines.launch
 
 /**
  * Verse of the day. Deterministic: the same verse all day,
@@ -47,8 +44,7 @@ import kotlinx.coroutines.launch
 fun DailyVerseScreen(vm: BibleViewModel) {
     val verse by vm.dailyVerse.collectAsState()
     val context = LocalContext.current
-    val clipboard = LocalClipboard.current
-    val scope = rememberCoroutineScope()
+    val clipboardManager = LocalClipboardManager.current
     val today = LocalDate.now().format(
         DateTimeFormatter.ofPattern("EEEE، d MMMM yyyy", Locale("ar"))
     )
@@ -78,12 +74,8 @@ fun DailyVerseScreen(vm: BibleViewModel) {
                 )
                 Row {
                     IconButton(onClick = {
-                        scope.launch {
-                            clipboard.setClipEntry(
-                                ClipEntry(buildAnnotatedString { append(v.shareText()) })
-                            )
-                            Toast.makeText(context, "تم نسخ الآية", Toast.LENGTH_SHORT).show()
-                        }
+                        clipboardManager.setText(buildAnnotatedString { append(v.shareText()) })
+                        Toast.makeText(context, "تم نسخ الآية", Toast.LENGTH_SHORT).show()
                     }) { Icon(Icons.Filled.ContentCopy, contentDescription = "نسخ") }
                     IconButton(onClick = { ShareUtils.shareVerse(context, v) }) {
                         Icon(Icons.Filled.Share, contentDescription = "مشاركة")
