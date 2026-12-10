@@ -1,5 +1,5 @@
-# الكتاب المقدس بالعربي — Arabic Bible (Van Dyke 1865)
-# Open-source Android app — Kotlin + Jetpack Compose, offline-first.
+// الكتاب المقدس بالعربي — Arabic Bible (Van Dyke 1865)
+// Open-source Android app — Kotlin + Jetpack Compose, offline-first.
 
 pluginManagement {
     repositories {
